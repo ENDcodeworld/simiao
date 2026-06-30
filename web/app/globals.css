@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --brand-red: 139 26 26;
+  --brand-gold: 201 169 110;
+}
+
+html, body {
+  background: #F8F4EC;
+  color: #1A1A1A;
+  font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========== 长辈模式 / 适老化 ========== */
+html.elderly {
+  font-size: 18px; /* 全局基准字号放大 1.4x */
+}
+/* 字号放大 */
+html.elderly .text-2xs { font-size: 14px; line-height: 22px; }
+html.elderly .text-xs   { font-size: 14px; line-height: 20px; }
+html.elderly .text-sm   { font-size: 18px; line-height: 28px; }
+html.elderly .text-base { font-size: 20px; line-height: 32px; }
+html.elderly .text-lg   { font-size: 24px; line-height: 36px; }
+html.elderly .text-xl   { font-size: 28px; line-height: 40px; }
+html.elderly .text-2xl  { font-size: 34px; line-height: 48px; }
+html.elderly .text-3xl  { font-size: 40px; line-height: 56px; }
+
+/* 加大点击区域（最小 48x48） */
+html.elderly button,
+html.elderly a,
+html.elderly [role="button"] {
+  min-height: 48px;
+}
+html.elderly .btn-primary,
+html.elderly .btn-gold,
+html.elderly .btn-ghost {
+  padding: 1rem 1.5rem !important;
+  font-size: 1.125rem !important;
+  font-weight: 600;
+}
+
+/* 加大输入框 */
+html.elderly .input {
+  padding: 1rem 1.25rem !important;
+  font-size: 1.125rem !important;
+  border-width: 2px !important;
+}
+
+/* 加强对比度（可选） */
+html.elderly.high-contrast {
+  --text-ink: #000000;
+}
+html.elderly.high-contrast body {
+  background: #FFFCF5;
+  color: #000000;
+}
+
+/* 减动效（尊重 prefers-reduced-motion） */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html.elderly.reduce-motion *,
+html.elderly.reduce-motion *::before,
+html.elderly.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* 增强焦点可见性（键盘可访问性） */
+*:focus-visible {
+  outline: 3px solid #8B1A1A;
+  outline-offset: 2px;
+}
+html.elderly *:focus-visible {
+  outline-width: 4px;
+}
+
+/* 隐藏滚动条但保留滚动 */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* 选中文本色 */
+::selection {
+  background: #8B1A1A;
+  color: #FFFCF5;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-screen-md px-4 pb-28 pt-3 sm:max-w-screen-lg;
+  }
+
+  /* 仿宣纸卡片 */
+  .paper {
+    @apply relative overflow-hidden rounded-2xl bg-paper;
+    box-shadow:
+      0 1px 2px rgba(26,26,26,0.04),
+      0 4px 16px rgba(139,26,26,0.06),
+      inset 0 0 0 1px rgba(232,223,208,0.6);
+  }
+  .paper::before {
+    content: "";
+    @apply absolute inset-0 opacity-30 pointer-events-none;
+    background-image: theme('backgroundImage.paper-texture');
+    background-size: 200px 200px;
+  }
+  .paper > * { @apply relative; }
+
+  /* 描金边 */
+  .gold-border {
+    @apply relative;
+    box-shadow: inset 0 0 0 1px rgba(201,169,110,0.3);
+  }
+
+  /* 主按钮 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-temple-600 px-5 py-2.5 text-sm font-medium text-white shadow-card transition;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.05) 100%);
+  }
+  .btn-primary:hover { @apply bg-temple-700 shadow-card-hover; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium text-temple-700;
+    background-image: linear-gradient(135deg, #E5D39B 0%, #C9A96E 50%, #A88B4F 100%);
+    box-shadow: 0 2px 8px rgba(168,139,79,0.3);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-temple-600/40 bg-white px-5 py-2.5 text-sm font-medium text-temple-700 transition;
+  }
+  .btn-ghost:hover { @apply border-temple-600 bg-temple-50; }
+
+  /* 芯片 */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-gold-100 px-2.5 py-0.5 text-2xs text-temple-700;
+  }
+  .chip-red {
+    @apply inline-flex items-center gap-1 rounded-full bg-temple-100 px-2.5 py-0.5 text-2xs text-temple-700;
+  }
+
+  /* 输入 */
+  .input {
+    @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm outline-none transition;
+  }
+  .input:focus { @apply border-temple-600/50 shadow-[0_0_0_3px_rgba(139,26,26,0.08)]; }
+
+  /* 签诗样式 */
+  .poem {
+    @apply font-kai text-xl leading-loose tracking-wider text-ink-700;
+  }
+
+  /* 印章 */
+  .seal {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-md font-serif text-base font-bold text-temple-700;
+    background: linear-gradient(135deg, #F8E0E0 0%, #E19999 100%);
+    box-shadow:
+      0 0 0 1.5px #8B1A1A inset,
+      0 2px 8px rgba(139,26,26,0.20),
+      inset 0 1px 0 rgba(255,255,255,0.4);
+    transform: rotate(-3deg);
+  }
+
+  /* ========== 长辈模式专属组件 ========== */
+
+  /* 大按钮（长辈模式主操作） */
+  .btn-elder {
+    @apply flex w-full items-center justify-center gap-3 rounded-2xl bg-temple-600 px-6 py-5 text-xl font-semibold text-white shadow-card;
+    min-height: 72px;
+  }
+  .btn-elder:hover { @apply bg-temple-700; }
+  .btn-elder:active { transform: scale(0.98); }
+
+  .btn-elder-gold {
+    @apply flex w-full items-center justify-center gap-3 rounded-2xl px-6 py-5 text-xl font-semibold text-temple-700;
+    min-height: 72px;
+    background-image: linear-gradient(135deg, #F0DEAB 0%, #C9A96E 100%);
+    box-shadow: 0 4px 12px rgba(168,139,79,0.3);
+  }
+
+  .btn-elder-ghost {
+    @apply flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-temple-600/40 bg-white px-6 py-5 text-xl font-semibold text-temple-700;
+    min-height: 72px;
+  }
+  .btn-elder-ghost:hover { @apply bg-temple-50; }
+
+  /* 大图标块 */
+  .elder-tile {
+    @apply flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-temple-50 p-4 transition;
+  }
+  .elder-tile:hover { @apply bg-temple-100; }
+  .elder-tile:active { transform: scale(0.98); }
+}
+
+/* iOS 安全区 */
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 0px); }
+.safe-top    { padding-top:    calc(env(safe-area-inset-top) + 0px); }
+
+/* 渐显渐隐 */
+.fade-mask-b {
+  -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+/* 屏幕阅读器专用 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

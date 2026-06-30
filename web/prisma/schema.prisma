@@ -1,0 +1,306 @@
+// Prisma schema for 数字寺庙
+// 详见 docs/03-数据库设计.md
+// 注：SQLite 不支持 enum，使用 String 存储
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============ 用户与权限 ============
+// UserRole: user | temple_admin | temple_staff | platform_admin
+// TempleStatus: active | suspended | pending
+// ProductStatus: on_sale | off_shelf | draft
+// OrderStatus: pending | paid | fulfilled | done | canceled | refunded | refunding
+// FinanceType: income | refund | fee | settlement
+// EventType: solar_term | lunar_fest | buddha_fest | temple_fest | lunar_1_15
+// FavoriteType: fortune | temple
+
+model User {
+  id           String   @id @default(cuid())
+  openId       String?  @unique
+  phone        String?  @unique
+  username     String?  @unique
+  passwordHash String?
+  nickname     String?
+  avatar       String?
+  role         String   @default("user")
+  templeId     String?
+  // 偏好
+  elderMode    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders      Order[]
+  records     FortuneRecord[]
+  reminders   CalendarReminder[]
+  favorites   Favorite[]
+
+  @@index([role, templeId])
+}
+
+model Temple {
+  id          String  @id @default(cuid())
+  name        String
+  shortName   String?
+  description String?
+  address     String
+  city        String
+  longitude   Float
+  latitude    Float
+  coverImage  String?
+  licenseNo   String?
+  contact     String?
+  status      String  @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  spots      Spot[]
+  products   Product[]
+  fortunes   Fortune[]
+  orders     Order[]
+  finance    FinanceRecord[]
+  events     CalendarEvent[]
+  reminders  CalendarReminder[]
+  staff      TempleStaff[]
+
+  @@index([city, status])
+}
+
+model TempleStaff {
+  id        String   @id @default(cuid())
+  templeId  String
+  name      String
+  phone     String?
+  role      String   @default("staff") // staff / cashier / manager
+  pin       String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  temple Temple @relation(fields: [templeId], references: [id], onDelete: Cascade)
+
+  @@index([templeId, active])
+}
+
+model Spot {
+  id          String  @id @default(cuid())
+  templeId    String
+  name        String
+  description String
+  image       String?
+  audioUrl    String?
+  longitude   Float
+  latitude    Float
+  order       Int     @default(0)
+
+  temple Temple @relation(fields: [templeId], references: [id], onDelete: Cascade)
+}
+
+// ============ 签文 ============
+model Fortune {
+  id             String   @id @default(cuid())
+  templeId       String?
+  serialNo       String
+  level          String
+  title          String
+  poem           String
+  interpretation String
+  source         String?
+  category       String?
+  createdAt      DateTime @default(now())
+
+  temple  Temple?         @relation(fields: [templeId], references: [id])
+  records FortuneRecord[]
+
+  @@unique([templeId, serialNo])
+}
+
+model FortuneRecord {
+  id               String   @id @default(cuid())
+  userId           String?
+  fortuneId        String
+  userQuestion     String?
+  aiInterpretation String?
+  createdAt        DateTime @default(now())
+
+  user    User?   @relation(fields: [userId], references: [id])
+  fortune Fortune @relation(fields: [fortuneId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+// ============ 商品与订单 ============
+model Product {
+  id          String   @id @default(cuid())
+  templeId    String
+  name        String
+  description String
+  price       Int      // 售价（分）
+  cost        Int      @default(0) // 成本（分）
+  category    String   // incense / lamp / blessing / other
+  coverImage  String?
+  status      String   @default("on_sale")
+  stock       Int      @default(-1) // -1 = 不限
+  salesCount  Int      @default(0)
+  sort        Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  temple Temple         @relation(fields: [templeId], references: [id], onDelete: Cascade)
+  items  OfferingItem[]
+
+  @@index([templeId, status, sort])
+}
+
+model Order {
+  id           String    @id @default(cuid())
+  orderNo      String    @unique
+  userId       String
+  templeId     String
+  totalAmount  Int
+  status       String    @default("pending")
+  payMethod    String?
+  payTime      DateTime?
+  fulfillTime  DateTime?
+  doneTime     DateTime?
+  cancelTime   DateTime?
+  refundAmount Int?
+  refundTime   DateTime?
+  proofImages  String?  // JSON 数组
+  blessing     String?
+  remark       String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user    User            @relation(fields: [userId], references: [id])
+  temple  Temple          @relation(fields: [templeId], references: [id])
+  items   OfferingItem[]
+  events  OrderEvent[]
+  finance FinanceRecord[]
+
+  @@index([userId, createdAt])
+  @@index([templeId, status, createdAt])
+  @@index([status, createdAt])
+}
+
+model OfferingItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  price     Int
+  quantity  Int    @default(1)
+  subtotal  Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  type      String   // created / paid / fulfilled / done / canceled / refunded
+  payload   String?  // JSON
+  operator  String?
+  createdAt DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+// ============ 财务流水 ============
+model FinanceRecord {
+  id        String   @id @default(cuid())
+  templeId  String
+  orderId   String?
+  type      String   // income / refund / fee / settlement
+  amount    Int      // 正=收入 负=支出
+  balance   Int      // 操作后余额（分）
+  remark    String?
+  createdAt DateTime @default(now())
+
+  temple Temple @relation(fields: [templeId], references: [id], onDelete: Cascade)
+  order  Order? @relation(fields: [orderId], references: [id])
+
+  @@index([templeId, createdAt])
+  @@index([orderId])
+}
+
+// ============ 法会日历 ============
+model CalendarEvent {
+  id          String    @id @default(cuid())
+  templeId    String?
+  title       String
+  description String?
+  type        String    // solar_term / lunar_fest / buddha_fest / temple_fest / lunar_1_15
+  startDate   DateTime
+  endDate     DateTime?
+  lunar       String?
+  recurring   String?
+  cover       String?
+  createdAt   DateTime  @default(now())
+
+  temple    Temple?            @relation(fields: [templeId], references: [id], onDelete: Cascade)
+  reminders CalendarReminder[]
+
+  @@index([startDate])
+  @@index([templeId, startDate])
+}
+
+model CalendarReminder {
+  id         String   @id @default(cuid())
+  userId     String
+  templeId   String?
+  eventId    String?
+  eventTitle String   // 事件标题（冗余存储，避免 event 删除后丢失）
+  eventDate  DateTime // 事件日期（冗余存储）
+  eventType  String?
+  daysBefore Int      @default(1)
+  remindAt   DateTime
+  channel    String   @default("app")
+  read       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  temple Temple?        @relation(fields: [templeId], references: [id])
+  event  CalendarEvent? @relation(fields: [eventId], references: [id])
+
+  @@index([userId, read, remindAt])
+}
+
+// ============ 收藏 ============
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // fortune / temple
+  targetId  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, type, targetId])
+  @@index([userId, type])
+}
+
+// ============ AI 用量与计费 ============
+model AiUsageLog {
+  id               String   @id @default(cuid())
+  userId           String?
+  fortuneId        String?
+  provider         String
+  model            String
+  promptTokens     Int      @default(0)
+  completionTokens Int      @default(0)
+  totalTokens      Int      @default(0)
+  durationMs       Int      @default(0)
+  cached           Boolean  @default(false)
+  streamed         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}

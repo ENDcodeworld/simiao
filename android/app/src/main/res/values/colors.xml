@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="temple_red">#FF8B1A1A</color>
+    <color name="temple_gold">#FFC9A96E</color>
+    <color name="temple_cream">#FFF8F4EC</color>
+    <color name="temple_ink">#FF1A1A1A</color>
+    <color name="temple_paper">#FFFFFCF5</color>
+    <color name="temple_line">#FFE8DFD0</color>
+</resources>
