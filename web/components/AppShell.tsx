@@ -14,6 +14,7 @@ import {
 } from './Icons'
 import { getToken } from '@/lib/api-client'
 import { useElderMode } from './ElderModeContext'
+import { ThemeToggle } from './ThemeToggle'
 
 const TABS = [
   { href: '/',           label: '首页', icon: IconHome },
@@ -95,6 +96,7 @@ export function AppShell({
             <span className="ml-2 truncate text-base font-medium text-ink-700">{title}</span>
           )}
           <div className="ml-auto flex items-center gap-1.5">
+            <ThemeToggle />
             {!token ? (
               <Link
                 href="/login"

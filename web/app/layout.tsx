@@ -1,5 +1,6 @@
 import './globals.css'
 import { ElderModeProvider } from '@/components/ElderModeContext'
+import { ThemeProvider } from '@/components/ThemeContext'
 import { Toaster } from '@/components/Toaster'
 
 export const metadata = {
@@ -16,6 +17,20 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var t = localStorage.getItem('theme');
+                  if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
         {/* 字体回退：先尝试 Google Fonts（CDN），失败时回退到系统字体栈 */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -25,10 +40,12 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ElderModeProvider>
-          {children}
-          <Toaster />
-        </ElderModeProvider>
+        <ThemeProvider>
+          <ElderModeProvider>
+            {children}
+            <Toaster />
+          </ElderModeProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -6,15 +6,30 @@
   color-scheme: light;
   --brand-red: 139 26 26;
   --brand-gold: 201 169 110;
+  --bg-primary: #F8F4EC;
+  --bg-paper: #FFFCF5;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A463F;
+  --border-color: #E8DFD0;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-primary: #1A1614;
+  --bg-paper: #25201C;
+  --text-primary: #F0EBE0;
+  --text-secondary: #B8B0A0;
+  --border-color: #3A332C;
 }
 
 html, body {
-  background: #F8F4EC;
-  color: #1A1A1A;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ========== 长辈模式 / 适老化 ========== */
@@ -107,11 +122,22 @@ html.elderly *:focus-visible {
       0 4px 16px rgba(139,26,26,0.06),
       inset 0 0 0 1px rgba(232,223,208,0.6);
   }
+  .dark .paper {
+    background: var(--bg-paper);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.2),
+      0 4px 16px rgba(0,0,0,0.3),
+      inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
   .paper::before {
     content: "";
     @apply absolute inset-0 opacity-30 pointer-events-none;
     background-image: theme('backgroundImage.paper-texture');
     background-size: 200px 200px;
+  }
+  .dark .paper::before {
+    opacity: 0.1;
+    filter: invert(1) hue-rotate(20deg);
   }
   .paper > * { @apply relative; }
 
@@ -130,6 +156,15 @@ html.elderly *:focus-visible {
   .btn-primary:active { transform: scale(0.98); }
   .btn-primary:disabled { @apply opacity-50 cursor-not-allowed; }
 
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-temple-600/40 bg-white px-5 py-2.5 text-sm font-medium text-temple-700 transition;
+  }
+  .dark .btn-secondary {
+    @apply border-temple-400/40 bg-ink-700 text-temple-300;
+  }
+  .btn-secondary:hover { @apply border-temple-600 bg-temple-50; }
+  .dark .btn-secondary:hover { @apply bg-ink-600; }
+
   .btn-gold {
     @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium text-temple-700;
     background-image: linear-gradient(135deg, #E5D39B 0%, #C9A96E 50%, #A88B4F 100%);
@@ -139,25 +174,47 @@ html.elderly *:focus-visible {
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-temple-600/40 bg-white px-5 py-2.5 text-sm font-medium text-temple-700 transition;
   }
+  .dark .btn-ghost {
+    @apply border-temple-400/40 bg-ink-700 text-temple-300;
+  }
   .btn-ghost:hover { @apply border-temple-600 bg-temple-50; }
+  .dark .btn-ghost:hover { @apply bg-ink-600; }
 
   /* 芯片 */
   .chip {
     @apply inline-flex items-center gap-1 rounded-full bg-gold-100 px-2.5 py-0.5 text-2xs text-temple-700;
   }
+  .dark .chip {
+    @apply bg-temple-900/50 text-gold-300;
+  }
   .chip-red {
     @apply inline-flex items-center gap-1 rounded-full bg-temple-100 px-2.5 py-0.5 text-2xs text-temple-700;
+  }
+  .dark .chip-red {
+    @apply bg-temple-900/50 text-temple-300;
   }
 
   /* 输入 */
   .input {
-    @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm outline-none transition;
+    @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm outline-none transition text-ink-700;
+  }
+  .dark .input {
+    background: var(--bg-paper);
+    border-color: var(--border-color);
+    color: var(--text-primary);
   }
   .input:focus { @apply border-temple-600/50 shadow-[0_0_0_3px_rgba(139,26,26,0.08)]; }
+  .dark .input:focus {
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+    border-color: rgba(201, 169, 110, 0.5);
+  }
 
   /* 签诗样式 */
   .poem {
     @apply font-kai text-xl leading-loose tracking-wider text-ink-700;
+  }
+  .dark .poem {
+    color: var(--text-primary);
   }
 
   /* 印章 */

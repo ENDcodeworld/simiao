@@ -23,6 +23,9 @@ async function main() {
   await prisma.calendarEvent.deleteMany()
   await prisma.favorite.deleteMany()
   await prisma.aiUsageLog.deleteMany()
+  await prisma.pointLog.deleteMany()
+  await prisma.userBadge.deleteMany()
+  await prisma.badge.deleteMany()
   await prisma.temple.deleteMany()
   await prisma.user.deleteMany()
 
@@ -335,6 +338,26 @@ async function main() {
         },
       })
     }
+  }
+
+  console.log('创建徽章数据...')
+  const badges = [
+    { code: 'newcomer', name: '初入山门', description: '初次来到数字寺庙，开启善缘之旅', icon: '🚪', type: 'newcomer', pointsReq: 0, levelReq: 1, sort: 1, condition: '首次登录' },
+    { code: 'devotee', name: '虔诚善信', description: '累计供养祈福达到一定次数', icon: '🕯️', type: 'devotee', pointsReq: 100, levelReq: 2, sort: 2, condition: '达到2级（100功德）' },
+    { code: 'diligent', name: '精进不懈', description: '连续签到7天，持之以恒', icon: '📅', type: 'diligent', pointsReq: 200, levelReq: 2, sort: 3, condition: '连续签到7天' },
+    { code: 'charitable', name: '乐善好施', description: '累计供养金额达到一定数额', icon: '💰', type: 'charitable', pointsReq: 500, levelReq: 3, sort: 4, condition: '达到3级（500功德）' },
+    { code: 'scholar', name: '博学广闻', description: '阅读多篇文化文章', icon: '📚', type: 'scholar', pointsReq: 300, levelReq: 2, sort: 5, condition: '阅读20篇文化文章' },
+    { code: 'collector', name: '签文收藏家', description: '集齐多种不同的签文', icon: '📜', type: 'collector', pointsReq: 400, levelReq: 3, sort: 6, condition: '抽签满50次' },
+    { code: 'senior', name: '资深护法', description: '功德深厚，等级达到5级以上', icon: '🏆', type: 'senior', pointsReq: 3000, levelReq: 5, sort: 7, condition: '达到5级（3000功德）' },
+    { code: 'guardian', name: '寺院护法', description: '功德圆满，成为寺院护法', icon: '🛡️', type: 'guardian', pointsReq: 10000, levelReq: 7, sort: 8, condition: '达到7级（10000功德）' },
+  ]
+
+  for (const b of badges) {
+    await prisma.badge.upsert({
+      where: { code: b.code },
+      update: b,
+      create: b,
+    })
   }
 
   console.log('Seed 完成！')

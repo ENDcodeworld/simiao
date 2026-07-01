@@ -30,6 +30,10 @@ model User {
   avatar       String?
   role         String   @default("user")
   templeId     String?
+  // 成长体系
+  points       Int      @default(0)
+  level        Int      @default(1)
+  totalOffering Int     @default(0) // 累计供养分
   // 偏好
   elderMode    Boolean  @default(false)
   createdAt    DateTime @default(now())
@@ -39,8 +43,11 @@ model User {
   records     FortuneRecord[]
   reminders   CalendarReminder[]
   favorites   Favorite[]
+  pointLogs   PointLog[]
+  userBadges  UserBadge[]
 
   @@index([role, templeId])
+  @@index([points])
 }
 
 model Temple {
@@ -303,4 +310,57 @@ model AiUsageLog {
 
   @@index([createdAt])
   @@index([userId, createdAt])
+}
+
+// ============ 成长体系 ============
+// PointType: sign_in | draw_fortune | offering | share | first_login | festival_bonus
+// BadgeType: newcomer | devotee | diligent | charitable | senior | collector | scholar | guardian
+
+model PointLog {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // sign_in / draw_fortune / offering / share / first_login
+  points    Int      // 正=获得 负=消耗
+  balance   Int      // 操作后余额
+  remark    String?
+  relatedId String?  // 关联ID（订单ID、签文ID等）
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([type, createdAt])
+}
+
+model Badge {
+  id          String   @id @default(cuid())
+  name        String   // 徽章名称
+  code        String   @unique // 徽章编码
+  description String   // 徽章描述
+  icon        String?  // 图标/表情
+  condition   String   // 解锁条件描述
+  type        String   // newcomer / devotee / diligent / charitable / senior / collector
+  pointsReq   Int      @default(0) // 所需积分
+  levelReq    Int      @default(1) // 所需等级
+  sort        Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  users UserBadge[]
+
+  @@index([type])
+  @@index([sort])
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeId   String
+  earnedAt  DateTime @default(now())
+  source    String?  // 获得途径
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+  @@index([userId, earnedAt])
 }
