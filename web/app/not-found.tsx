@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="grid min-h-screen place-items-center bg-cream-100 px-4">
       <div className="text-center">
         <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-temple-100">
-          <span className="font-serif text-4xl text-temple-600">禅</span>
+          <span className="font-serif text-4xl text-temple-600">道</span>
         </div>
         <h2 className="mt-6 font-serif text-2xl text-ink-700">
           页面走丢了
@@ -18,7 +18,7 @@ export default function NotFound() {
             返回首页
           </Link>
           <Link href="/temples" className="btn-secondary">
-            浏览寺庙
+            浏览宫观
           </Link>
         </div>
       </div>

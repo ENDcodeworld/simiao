@@ -1,6 +1,6 @@
 'use client'
 /**
- * 寺庙列表 - 大图卡片网格
+ * 宫观列表 - 大图卡片网格
  */
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
@@ -39,7 +39,7 @@ export default function TemplesPage() {
   )
 
   return (
-    <AppShell title="寺庙导览">
+    <AppShell title="宫观导览">
       <main className="container-page">
         <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 scrollbar-hide">
           {cities.map((c) => (

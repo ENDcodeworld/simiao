@@ -47,13 +47,13 @@ function LoginForm() {
           <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-temple-100/60 blur-2xl" />
           <div className="relative">
             <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-temple-600 text-white shadow-modal">
-              <span className="font-serif text-2xl">寺</span>
+              <span className="font-serif text-2xl">观</span>
             </div>
             <h1 className="mt-3 text-center font-serif text-xl text-ink-700">
               商家后台
             </h1>
             <p className="mt-1 text-center text-2xs text-ink-500">
-              数字寺庙 · 寺庙端 SaaS
+              数字道观 · 宫观端 SaaS
             </p>
 
             <div className="mt-6 flex rounded-xl bg-cream-100 p-1">
@@ -107,7 +107,7 @@ function LoginForm() {
                   <p className="text-2xs text-ink-400">
                     演示账号：<br />
                     • admin / admin123456（平台超管）<br />
-                    • temple / temple123456（寺庙管理员）
+                    • temple / temple123456（宫观管理员）
                   </p>
                 </>
               ) : (
@@ -122,7 +122,7 @@ function LoginForm() {
                     />
                   </label>
                   <p className="text-2xs text-ink-400">
-                    • admin 登录为寺庙管理员<br />
+                    • admin 登录为宫观管理员<br />
                     • staff 登录为员工<br />
                     • platform 登录为平台超管
                   </p>

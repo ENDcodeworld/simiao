@@ -1,6 +1,6 @@
 'use client'
 /**
- * 供奉选品页 - 仿购物 App
+ * 祈福选品页 - 仿购物 App
  */
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -72,8 +72,8 @@ export default function OfferingSelectPage({ params }: { params: { templeId: str
   return (
     <AppShell showBack>
       <main className="container-page pb-32">
-        <h1 className="font-serif text-xl text-ink-700">请选择供奉</h1>
-        <p className="mt-1 text-xs text-ink-500">代客焚香 · 供灯 · 祈福，寺庙统一代为办理</p>
+        <h1 className="font-serif text-xl text-ink-700">请选择祈福</h1>
+        <p className="mt-1 text-xs text-ink-500">代客焚香 · 供灯 · 祈福，宫观统一代为办理</p>
 
         {/* 分类 */}
         <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 scrollbar-hide">
@@ -137,7 +137,7 @@ export default function OfferingSelectPage({ params }: { params: { templeId: str
         </ul>
 
         <section className="paper mt-4 p-4">
-          <label className="text-2xs text-ink-500">祈福语（选填，寺庙将为您书写）</label>
+          <label className="text-2xs text-ink-500">祈福语（选填，宫观将为您书写）</label>
           <textarea
             className="input mt-1 min-h-[64px] resize-none"
             placeholder="例：愿家人平安健康"

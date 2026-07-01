@@ -103,7 +103,7 @@ function FortuneDetail({ id }: { id: string }) {
         <section className="paper mt-3 p-5">
           <h2 className="flex items-center gap-2 text-sm font-medium text-ink-700">
             <IconLamp size={16} />
-            让小檀为您解读
+            让小铉为您解读
           </h2>
           <textarea
             className="input mt-3 min-h-[80px] resize-none"

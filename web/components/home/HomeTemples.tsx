@@ -19,7 +19,7 @@ export function HomeTemples({ temples }: { temples: T[] }) {
   return (
     <section className="mt-5">
       <div className="mb-2 flex items-center justify-between px-1">
-        <h3 className="font-serif text-lg">名刹巡礼</h3>
+        <h3 className="font-serif text-lg">名观巡礼</h3>
         <Link
           href="/temples"
           className="inline-flex items-center gap-0.5 text-xs text-temple-700"

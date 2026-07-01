@@ -1,7 +1,7 @@
 {
-  "name": "数字寺庙",
-  "short_name": "数字寺庙",
-  "description": "传统文化数字化平台，抽签解签、寺庙导览、在线祈福",
+  "name": "数字道观",
+  "short_name": "数字道观",
+  "description": "传统文化数字化平台，抽签解签、宫观导览、在线祈福",
   "theme_color": "#8B4513",
   "background_color": "#FFF8E7",
   "display": "standalone",
@@ -34,16 +34,16 @@
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "寺庙列表",
-      "short_name": "寺庙",
-      "description": "浏览周边寺庙",
+      "name": "宫观列表",
+      "short_name": "宫观",
+      "description": "浏览周边宫观",
       "url": "/temples",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "佛历日历",
+      "name": "道历日历",
       "short_name": "日历",
-      "description": "查看佛教节日和传统节日",
+      "description": "查看道教节日和传统节日",
       "url": "/calendar",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }

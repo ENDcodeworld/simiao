@@ -10,8 +10,8 @@ import { IconLamp, IconArrowRight } from '@/components/Icons'
 import { VoiceReader } from '@/components/VoiceReader'
 
 const SUGGESTIONS = [
-  '最近心浮气躁，如何安顿？',
-  '想学习《心经》，从何入手？',
+  '最近心浮气躁，如何清静？',
+  '想学习《道德经》，从何入手？',
   '工作遇瓶颈，前路何在？',
   '与家人关系紧张，怎么办？',
 ]
@@ -75,7 +75,7 @@ export default function AiPage() {
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-gold-200 to-temple-200 text-temple-700 shadow-lamp">
               <IconLamp size={26} />
             </div>
-            <h1 className="mt-2 font-serif text-lg text-ink-700">请教小檀</h1>
+            <h1 className="mt-2 font-serif text-lg text-ink-700">请教小铉</h1>
             <p className="mt-1 text-xs text-ink-500">
               基于公开典籍的人文关怀式回答
             </p>
@@ -112,7 +112,7 @@ export default function AiPage() {
             disabled={loading || !q.trim()}
             className="btn-gold mt-4 w-full"
           >
-            {loading ? '小檀查阅典籍中…' : '请教小檀'}
+            {loading ? '玄玄查阅典籍中…' : '问道玄玄'}
             {!loading && <IconArrowRight size={16} />}
           </button>
         </section>
@@ -125,7 +125,7 @@ export default function AiPage() {
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-gold-200 to-temple-200 text-temple-700">
                   <IconLamp size={14} />
                 </span>
-                <span className="text-sm font-medium text-ink-700">小檀 · 解读</span>
+                <span className="text-sm font-medium text-ink-700">玄玄 · 解读</span>
               </div>
               <div className="flex items-center gap-1.5">
                 {loading && (
@@ -153,7 +153,7 @@ export default function AiPage() {
         )}
 
         <p className="mt-3 text-center text-2xs text-ink-400">
-          小檀的回答仅基于公开典籍，不构成决策建议。
+          玄玄的回答仅基于公开典籍，不构成决策建议。
         </p>
       </main>
     </AppShell>

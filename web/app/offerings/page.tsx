@@ -1,6 +1,6 @@
 'use client'
 /**
- * 供奉首页 - 选择寺庙
+ * 祈福首页 - 选择宫观
  */
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -18,14 +18,14 @@ export default function OfferingsPage() {
   }, [])
 
   return (
-    <AppShell title="线上供奉">
+    <AppShell title="线上祈福">
       <main className="container-page">
         <ComplianceBanner />
         <p className="mt-3 text-2xs text-ink-400">
-          供奉为代客焚香/点灯/挂祈福带的便民服务，由寺庙统一代为办理，并提供回执。
+          祈福为代客焚香/点灯/挂祈福带的便民服务，由宫观统一代为办理，并提供回执。
         </p>
 
-        <h2 className="mt-4 mb-2 font-serif text-base">选择寺庙</h2>
+        <h2 className="mt-4 mb-2 font-serif text-base">选择宫观</h2>
         <ul className="space-y-3">
           {temples.map((t) => (
             <li key={t.id} className="paper overflow-hidden transition active:scale-[0.99]">

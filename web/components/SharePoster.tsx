@@ -79,7 +79,7 @@ export function SharePoster({ data, onGenerate }: SharePosterProps) {
     ctx.fillStyle = isDark ? '#C9A96E' : '#8B1A1A'
     ctx.font = 'bold 48px "Noto Serif SC", "Songti SC", serif'
     ctx.textAlign = 'center'
-    ctx.fillText('数字寺庙', width / 2, topY)
+    ctx.fillText('数字道观', width / 2, topY)
 
     ctx.font = '24px "Noto Sans SC", sans-serif'
     ctx.fillStyle = isDark ? '#B8B0A0' : '#736F67'
@@ -234,7 +234,7 @@ export function SharePoster({ data, onGenerate }: SharePosterProps) {
     // 日期/二维码提示
     ctx.fillStyle = isDark ? '#8B8373' : '#A6A29A'
     ctx.font = '22px "Noto Sans SC", sans-serif'
-    const dateText = data.type === 'fortune' ? data.date : '扫码下载数字寺庙'
+    const dateText = data.type === 'fortune' ? data.date : '扫码下载数字道观'
     ctx.fillText(dateText, width / 2, bottomY + 45)
 
     // 生成图片
@@ -266,7 +266,7 @@ export function SharePoster({ data, onGenerate }: SharePosterProps) {
   async function handleDownload() {
     if (!dataUrl) return
     const link = document.createElement('a')
-    link.download = `数字寺庙-${data.type === 'fortune' ? data.serialNo : data.title}.png`
+    link.download = `数字道观-${data.type === 'fortune' ? data.serialNo : data.title}.png`
     link.href = dataUrl
     link.click()
   }

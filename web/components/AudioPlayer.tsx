@@ -14,31 +14,31 @@ interface Track {
 const TRACKS: Track[] = [
   {
     id: '1',
-    name: '禅境',
-    artist: '传统佛乐',
+    name: '道境',
+    artist: '传统道乐',
     duration: 300,
-    description: '宁静悠远的禅修音乐，适合静心冥想',
+    description: '宁静悠远的道家音乐，适合静心冥想',
   },
   {
     id: '2',
     name: '晨钟',
-    artist: '传统佛乐',
+    artist: '传统道乐',
     duration: 240,
     description: '清晨钟声，唤醒心灵',
   },
   {
     id: '3',
     name: '木鱼',
-    artist: '传统佛乐',
+    artist: '传统道乐',
     duration: 180,
-    description: '清脆木鱼声，助修行念诵',
+    description: '清脆木鱼声，助静修念诵',
   },
   {
     id: '4',
-    name: '梵呗',
-    artist: '传统佛乐',
+    name: '仙乐',
+    artist: '传统道乐',
     duration: 360,
-    description: '梵音缭绕，清净庄严',
+    description: '仙乐飘飘，清净庄严',
   },
 ]
 
@@ -79,7 +79,7 @@ function useAudioGenerator() {
     }
   }
 
-  // 生成简单的"禅意"环境音：缓慢变化的低频正弦波 + 偶尔的钟声
+  // 生成简单的"道意"环境音：缓慢变化的低频正弦波 + 偶尔的钟声
   const startAmbient = () => {
     if (!audioCtxRef.current) {
       audioCtxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)()
@@ -275,7 +275,7 @@ export function AudioPlayer() {
 
       {/* 曲目列表 */}
       <div className="mt-4 border-t border-cream-200 dark:border-ink-600 pt-3">
-        <div className="mb-2 text-xs text-ink-500">佛乐列表</div>
+        <div className="mb-2 text-xs text-ink-500">道乐列表</div>
         <ul className="space-y-1">
           {TRACKS.map((t, i) => (
             <li

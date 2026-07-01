@@ -4,9 +4,9 @@ import { ThemeProvider } from '@/components/ThemeContext'
 import { Toaster } from '@/components/Toaster'
 
 export const metadata = {
-  title: '数字寺庙 · 传统文化便民平台',
+  title: '数字道观 · 道教文化便民平台',
   description:
-    '数字寺庙面向寺庙、宫观等传统文化机构，提供签文文化展示、AI 文化解读、在线供奉、寺庙导览、法会日历等便民服务。',
+    '数字道观面向宫观等道教传统文化机构，提供签文文化展示、AI文化解读、在线祈福、宫观导览、道历日历等便民服务。',
 }
 
 export default function RootLayout({

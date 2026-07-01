@@ -9,19 +9,19 @@ import { IconChevronRight, IconCalendar } from '../Icons'
 const FESTIVALS = [
   {
     day: '初一', date: '02/24', lunar: '正月初五', title: '财神圣诞',
-    temple: '灵隐寺', tag: '祈福',
+    temple: '白云观', tag: '祈福',
   },
   {
-    day: '初七', date: '02/26', lunar: '正月初七', title: '普佛斋天',
-    temple: '净慈寺', tag: '法会',
+    day: '初七', date: '02/26', lunar: '正月初七', title: '拜斗斋天',
+    temple: '玄妙观', tag: '法会',
   },
   {
     day: '十五', date: '03/06', lunar: '正月十五', title: '元宵祈福',
-    temple: '灵隐寺', tag: '祈福',
+    temple: '白云观', tag: '祈福',
   },
   {
-    day: '廿一', date: '03/12', lunar: '正月廿一', title: '观音诞辰',
-    temple: '普陀山', tag: '佛教节日',
+    day: '廿一', date: '03/12', lunar: '正月廿一', title: '慈航真人圣诞',
+    temple: '龙虎山', tag: '道教节日',
   },
 ]
 

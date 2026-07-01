@@ -4,7 +4,8 @@
 
 :root {
   color-scheme: light;
-  --brand-red: 139 26 26;
+  --brand-xuan: 45 74 107;
+  --brand-purple: 94 37 120;
   --brand-gold: 201 169 110;
   --bg-primary: #F8F4EC;
   --bg-paper: #FFFCF5;
@@ -15,11 +16,11 @@
 
 .dark {
   color-scheme: dark;
-  --bg-primary: #1A1614;
-  --bg-paper: #25201C;
-  --text-primary: #F0EBE0;
-  --text-secondary: #B8B0A0;
-  --border-color: #3A332C;
+  --bg-primary: #0F172A;
+  --bg-paper: #1E293B;
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --border-color: #334155;
 }
 
 html, body {

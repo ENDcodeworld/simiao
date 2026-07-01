@@ -49,14 +49,14 @@ export function ForbiddenWordsHint() {
       </button>
       {open && (
         <p className="mt-1 rounded-lg border border-line bg-paper p-2.5 text-2xs leading-relaxed text-ink-500">
-          为遵守法律法规与平台定位，小檀不回答算命、占卜、吉凶预测、转运化解、斩桃花、驱邪避祸、灵异神迹等相关问题。遇到此类问题，小檀会引导您阅读典籍或与身边人交流。
+          为遵守法律法规与平台定位，小铉不回答算命、占卜、吉凶预测、转运化解、斩桃花、驱邪避祸、灵异神迹等相关问题。遇到此类问题，小铉会引导您阅读典籍或与身边人交流。
         </p>
       )}
     </div>
   )
 }
 
-/** 法印样式的「禅」字符号 */
+/** 法印样式的「道」字符号 */
 export function ZenMark({ size = 14, className }: { size?: number; className?: string }) {
   return (
     <span
@@ -66,7 +66,7 @@ export function ZenMark({ size = 14, className }: { size?: number; className?: s
       )}
       style={{ fontSize: size, lineHeight: 1, width: size * 1.1, height: size * 1.1 }}
     >
-      禅
+      道
     </span>
   )
 }

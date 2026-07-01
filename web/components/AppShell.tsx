@@ -2,7 +2,7 @@
 /**
  * AppShell - 沉浸式外壳
  * 顶部：透明渐变 + 毛玻璃 + 城市定位
- * 底部：5 Tab 圆角悬浮（中央供奉按钮突出）
+ * 底部：5 Tab 圆角悬浮（中央祈福按钮突出）
  * 新增：长辈模式浮动按钮、跳过导航链接、ARIA 角色
  */
 import Link from 'next/link'
@@ -18,9 +18,9 @@ import { ThemeToggle } from './ThemeToggle'
 
 const TABS = [
   { href: '/',           label: '首页', icon: IconHome },
-  { href: '/temples',    label: '寺庙', icon: IconTemple },
+  { href: '/temples',    label: '宫观', icon: IconTemple },
   { href: '/fortune/draw',label: '求签', icon: IconDivination, center: true },
-  { href: '/offerings',  label: '供奉', icon: IconLongevity },
+  { href: '/offerings',  label: '祈福', icon: IconLongevity },
   { href: '/me',         label: '我的', icon: IconUser },
 ]
 
@@ -85,10 +85,10 @@ export function AppShell({
           ) : (
             <Link href="/" className="flex items-center gap-2" aria-label="返回首页">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-temple-600 text-white shadow-card">
-                <span className="font-serif text-base">寺</span>
+                <span className="font-serif text-base">道</span>
               </span>
               <span className="font-serif text-lg font-semibold tracking-wide text-temple-700">
-                数字寺庙
+                数字道观
               </span>
             </Link>
           )}

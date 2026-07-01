@@ -24,9 +24,9 @@ type EventItem = {
 const TYPE_META: Record<string, { tone: string; icon: string; label: string }> = {
   solar_term:    { tone: 'text-emerald-700 bg-emerald-50',   icon: '🌱', label: '节气' },
   lunar_fest:    { tone: 'text-temple-700 bg-temple-50',    icon: '🏮', label: '传统节' },
-  buddha_fest:   { tone: 'text-gold-700 bg-gold-100',       icon: '🪷', label: '佛诞' },
+  daoist_fest:   { tone: 'text-gold-700 bg-gold-100',       icon: '☯️', label: '道诞' },
   lunar_1_15:    { tone: 'text-ink-500 bg-cream-200',       icon: '🌕', label: '朔望' },
-  temple_fest:   { tone: 'text-temple-700 bg-temple-100',   icon: '🏛', label: '寺办' },
+  temple_fest:   { tone: 'text-temple-700 bg-temple-100',   icon: '🏛', label: '观办' },
   solar_fest:    { tone: 'text-ink-500 bg-cream-200',       icon: '🎉', label: '公历' },
 }
 
@@ -125,7 +125,7 @@ export default function CalendarPage() {
               </p>
             </div>
             <div className="grid h-16 w-16 place-items-center rounded-2xl bg-temple-50 text-2xl">
-              {todayLunar.jieQi ? '🌱' : todayEvents[0] ? '🏮' : '☸️'}
+              {todayLunar.jieQi ? '🌱' : todayEvents[0] ? '🏮' : '☯️'}
             </div>
           </div>
         </section>
@@ -195,9 +195,9 @@ export default function CalendarPage() {
                           <h3 className="truncate text-sm font-medium text-ink-700">
                             {e.title}
                           </h3>
-                          {e.sources?.includes('寺庙') && (
+                          {e.sources?.includes('宫观') && (
                             <span className="rounded-full bg-temple-100 px-1.5 py-0.5 text-2xs text-temple-700">
-                              寺庙
+                              宫观
                             </span>
                           )}
                         </div>

@@ -2,7 +2,7 @@
 /**
  * 后台顶部栏
  * - 当前用户 / 角色
- * - 寺庙切换
+ * - 宫观切换
  * - 退出
  */
 import Link from 'next/link'
@@ -31,17 +31,17 @@ export function AdminTopbar({
       <div className="mx-auto flex max-w-screen-2xl items-center gap-4 px-6 py-3">
         <Link href="/admin" className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-temple-600 text-white shadow-card">
-            <span className="font-serif text-base">寺</span>
+            <span className="font-serif text-base">观</span>
           </span>
           <span className="font-serif text-lg font-semibold text-temple-700">
-            数字寺庙 · 商家后台
+            数字道观 · 商家后台
           </span>
         </Link>
 
-        {/* 寺庙切换 */}
+        {/* 宫观切换 */}
         {temples.length > 0 && (
           <div className="ml-4 flex items-center gap-1 rounded-full bg-cream-200 px-2 py-1 text-2xs">
-            <span className="text-ink-400">当前寺庙：</span>
+            <span className="text-ink-400">当前宫观：</span>
             <select
               value={currentTempleId}
               onChange={(e) => changeTemple(e.target.value)}
@@ -61,7 +61,7 @@ export function AdminTopbar({
             {user.role === 'platform_admin'
               ? '平台超管'
               : user.role === 'temple_admin'
-              ? '寺庙管理员'
+              ? '宫观管理员'
               : '员工'}
           </span>
           <Link

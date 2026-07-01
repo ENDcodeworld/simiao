@@ -90,7 +90,7 @@ export async function requireTempleAccess(
   ) {
     return { ok: true, session: session!, user }
   }
-  return { ok: false, error: fail(100003, '无权访问该寺庙数据') }
+  return { ok: false, error: fail(100003, '无权访问该宫观数据') }
 }
 
 export async function ensureUser(openId: string, nickname?: string) {

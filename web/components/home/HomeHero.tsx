@@ -1,12 +1,12 @@
 'use client'
 /**
- * 沉浸式 Hero —— 数字寺庙门面
+ * 沉浸式 Hero —— 数字道观门面
  * 设计：
  *  - 1 张全宽大图（自上而下渐变到红色）
  *  - 上方叠加 "今日日期 / 农历 / 节气"
- *  - 居中：一行禅诗 + 主副标题
+ *  - 居中：一行道诗 + 主副标题
  *  - 底部：2 个 CTA
- *  - 背景：缓慢飘字（梵文·心经节选）
+ *  - 背景：缓慢飘字（道德经节选）
  */
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -16,12 +16,12 @@ const HERO_IMAGE =
   'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20chinese%20temple%20at%20sunset%2C%20fog%2C%20red%20lanterns%2C%20serene%20mountains%2C%20warm%20golden%20light%2C%20cinematic%2C%20photorealistic&image_size=landscape_16_9'
 
 const QUOTES = [
-  '一花一世界',
-  '一叶一菩提',
-  '心静即身安',
-  '日日是好日',
-  '万物皆可观',
-  '行到水穷处',
+  '道生一，一生二',
+  '上善若水',
+  '道法自然',
+  '清静无为',
+  '万物负阴而抱阳',
+  '天行健，君子以自强不息',
 ]
 
 export function HomeHero() {
@@ -68,7 +68,7 @@ export function HomeHero() {
             culture · service · heart
           </p>
           <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-            亲近千年文化<br />数字便利生活
+            道传千年<br />云端问道
           </h1>
           <div className="mt-5 h-8 overflow-hidden">
             {QUOTES.map((q, i) => (
@@ -84,7 +84,7 @@ export function HomeHero() {
             ))}
           </div>
           <p className="mt-3 text-xs text-white/80">
-            扫码解签 · AI 文化解读 · 线上供奉 · 寺庙导览
+            扫码解签 · AI 文化解读 · 线上祈福 · 宫观导览
           </p>
         </div>
       </div>
@@ -102,7 +102,7 @@ export function HomeHero() {
             href="/temples"
             className="btn-ghost flex-1"
           >
-            🏯 浏览寺庙
+            🏯 浏览宫观
           </Link>
         </div>
       </div>

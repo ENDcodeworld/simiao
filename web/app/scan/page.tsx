@@ -1,6 +1,6 @@
 'use client'
 /**
- * 扫码入口 - 拍照/选图识别签诗 / 寺庙导览码
+ * 扫码入口 - 拍照/选图识别签诗 / 宫观导览码
  * 真实实现：调起摄像头 / 相册 → ML Kit / 视觉模型识别
  */
 import { useEffect, useRef, useState } from 'react'
@@ -49,7 +49,7 @@ export default function ScanPage() {
               playsInline
             />
             <div className="p-3">
-              <p className="text-2xs text-ink-500">对准寺庙二维码 / 签诗条即可识别</p>
+              <p className="text-2xs text-ink-500">对准宫观二维码 / 签诗条即可识别</p>
               <div className="mt-2 flex gap-2">
                 <button onClick={closeCamera} className="btn-ghost flex-1">取消</button>
                 <button
@@ -71,7 +71,7 @@ export default function ScanPage() {
                 </div>
                 <h1 className="mt-3 font-serif text-lg text-ink-700">扫码 / 识图</h1>
                 <p className="mt-1 text-2xs text-ink-500">
-                  对准寺庙导览码或签诗条，AI 自动识别内容
+                  对准宫观导览码或签诗条，AI 自动识别内容
                 </p>
               </div>
             </section>

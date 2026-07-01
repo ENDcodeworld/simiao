@@ -39,7 +39,7 @@ export default function ElderHomePage() {
   }, [])
 
   const intro =
-    '欢迎使用数字寺庙长辈版。这里有大字版界面，方便您使用。点击下方按钮，可以在线求签、请香供灯、查看日历。'
+    '欢迎使用数字道观长辈版。这里有大字版界面，方便您使用。点击下方按钮，可以在线求签、请香供灯、查看日历。'
 
   return (
     <AppShell title="长辈版" showBack>
@@ -77,7 +77,7 @@ export default function ElderHomePage() {
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gold-200 text-temple-700">
                 ✍️
               </div>
-              <span className="text-base font-medium text-ink-700">问小檀</span>
+              <span className="text-base font-medium text-ink-700">问小铉</span>
               <span className="text-2xs text-ink-400">文化咨询</span>
             </Link>
             <Link href="/offerings" className="elder-tile">
@@ -85,7 +85,7 @@ export default function ElderHomePage() {
                 <IconLamp size={28} />
               </div>
               <span className="text-base font-medium text-ink-700">请香供灯</span>
-              <span className="text-2xs text-ink-400">在线供奉</span>
+              <span className="text-2xs text-ink-400">在线祈福</span>
             </Link>
             <Link href="/calendar" className="elder-tile">
               <div className="grid h-14 w-14 place-items-center rounded-2xl bg-cream-200 text-temple-700">

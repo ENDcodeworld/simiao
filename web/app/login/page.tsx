@@ -40,9 +40,9 @@ function LoginForm() {
         <div className="absolute -left-10 -bottom-10 h-32 w-32 rounded-full bg-gold-200/40 blur-2xl" />
         <div className="relative">
           <div className="mx-auto grid h-20 w-20 place-items-center rounded-2xl bg-temple-600 shadow-modal">
-            <span className="font-serif text-3xl text-white">寺</span>
+            <span className="font-serif text-3xl text-white">观</span>
           </div>
-          <h1 className="mt-3 font-serif text-xl text-ink-700">数字寺庙</h1>
+          <h1 className="mt-3 font-serif text-xl text-ink-700">数字道观</h1>
           <p className="mt-1 text-2xs text-ink-500">
             传统文化便民平台
           </p>

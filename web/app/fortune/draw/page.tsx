@@ -263,7 +263,7 @@ function StepShake({
         用心摇动签筒，让一支签落下。
       </p>
       {loading && (
-        <p className="mt-3 text-2xs text-temple-700">请稍候，小檀正在翻阅典籍…</p>
+        <p className="mt-3 text-2xs text-temple-700">请稍候，小铉正在翻阅典籍…</p>
       )}
       <SensitiveHint msg={err} />
     </section>
@@ -330,7 +330,7 @@ function FortuneResultCard({
       {/* CTA */}
       <div className="flex items-stretch gap-2 p-4">
         <button onClick={onAi} className="btn-gold flex-1">
-          <IconLamp size={16} /> 让小檀解读
+          <IconLamp size={16} /> 让玄玄解读
         </button>
         <Link href="/ai" className="btn-ghost flex-1">
           分享给法友

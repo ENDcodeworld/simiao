@@ -1,20 +1,20 @@
 'use client'
 /**
- * 今日一禅 —— 每日推一句
- * 来自《禅语三百则》之类的公开书
+ * 今日一悟 —— 每日推一句
+ * 来自《道德经》《庄子》之类的公开书
  */
 import { useMemo } from 'react'
 import { IconArrowRight } from '../Icons'
 
 const QUOTES = [
-  { text: '春有百花秋有月，夏有凉风冬有雪。若无闲事挂心头，便是人间好时节。', source: '无门关' },
-  { text: '不雨花犹落，无风絮自飞。', source: '禅语' },
-  { text: '佛在灵山莫远求，灵山只在汝心头。人人有个灵山塔，好向灵山塔下修。', source: '禅语' },
-  { text: '心安即是归处。', source: '苏轼' },
-  { text: '行到水穷处，坐看云起时。', source: '王维' },
-  { text: '平常心是道。', source: '马祖道一' },
-  { text: '风月无今古，情怀自浅深。', source: '禅语' },
-  { text: '若无闲事挂心头，便是人间好时节。', source: '慧开禅师' },
+  { text: '道生一，一生二，二生三，三生万物。', source: '道德经' },
+  { text: '上善若水，水善利万物而不争。', source: '道德经' },
+  { text: '人法地，地法天，天法道，道法自然。', source: '道德经' },
+  { text: '清静为天下正。', source: '道德经' },
+  { text: '天地与我并生，而万物与我为一。', source: '庄子' },
+  { text: '天行健，君子以自强不息。', source: '周易' },
+  { text: '大道无形，生育天地；大道无情，运行日月。', source: '清静经' },
+  { text: '人能常清静，天地悉皆归。', source: '清静经' },
 ]
 
 export function HomeDailyWisdom() {
@@ -27,8 +27,8 @@ export function HomeDailyWisdom() {
     <section className="paper mt-4 overflow-hidden p-5">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-2 font-serif text-base">
-          <span className="seal">禅</span>
-          今日一禅
+          <span className="seal">道</span>
+          今日一悟
         </h3>
         <span className="text-2xs text-ink-400">每日 0 点更新</span>
       </div>
@@ -40,7 +40,7 @@ export function HomeDailyWisdom() {
           href="/ai"
           className="inline-flex items-center gap-0.5 font-medium text-temple-700"
         >
-          请教小檀 <IconArrowRight size={12} />
+          问道玄玄 <IconArrowRight size={12} />
         </a>
       </div>
     </section>

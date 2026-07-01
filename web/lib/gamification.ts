@@ -1,25 +1,25 @@
 /**
- * 用户成长系统 - 积分、等级、徽章
+ * 用户成长系统 - 积分、等级、徽章（道教称谓）
  */
 import { prisma } from './db'
 
-// 等级配置：level -> 所需积分
+// 等级配置：level -> 所需积分（道教称谓）
 export const LEVEL_CONFIG = [
-  { level: 1, name: '善信', minPoints: 0 },
-  { level: 2, name: '居士', minPoints: 100 },
-  { level: 3, name: '施主', minPoints: 500 },
-  { level: 4, name: '檀越', minPoints: 1500 },
-  { level: 5, name: '护法', minPoints: 3000 },
-  { level: 6, name: '大德', minPoints: 6000 },
-  { level: 7, name: '长老', minPoints: 10000 },
-  { level: 8, name: '方丈', minPoints: 20000 },
+  { level: 1, name: '初入道门', minPoints: 0 },
+  { level: 2, name: '信士', minPoints: 100 },
+  { level: 3, name: '居士', minPoints: 500 },
+  { level: 4, name: '清修', minPoints: 1500 },
+  { level: 5, name: '三皈弟子', minPoints: 3000 },
+  { level: 6, name: '道长', minPoints: 6000 },
+  { level: 7, name: '炼师', minPoints: 10000 },
+  { level: 8, name: '真人', minPoints: 20000 },
 ]
 
 // 积分获取规则
 export const POINT_RULES = {
   daily_sign_in: { points: 10, maxPerDay: 1, name: '每日签到' },
   draw_fortune: { points: 5, maxPerDay: 3, name: '抽签' },
-  offering: { pointsPerYuan: 1, name: '供养祈福' }, // 每1元1积分
+  offering: { pointsPerYuan: 1, name: '祈福供养' }, // 每1元1积分
   share: { points: 20, maxPerDay: 3, name: '分享传播' },
   first_login: { points: 100, maxPerUser: 1, name: '首次登录' },
   festival_bonus: { points: 50, name: '节日奖励' },

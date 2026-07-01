@@ -26,8 +26,8 @@ type OrderDetail = {
 const TIMELINE: { key: string; label: string }[] = [
   { key: 'pending',   label: '已下单' },
   { key: 'paid',      label: '已支付' },
-  { key: 'fulfilled', label: '寺庙接单' },
-  { key: 'done',      label: '已供奉' },
+  { key: 'fulfilled', label: '宫观接单' },
+  { key: 'done',      label: '已祈福' },
 ]
 
 const STATUS_LABEL: Record<string, { l: string; c: string }> = {
@@ -92,7 +92,7 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
       <main className="container-page">
         {justCreated && order.status === 'pending' && (
           <div className="rounded-2xl border border-gold-300 bg-gold-50 p-3 text-2xs text-temple-700 animate-fade-in">
-            订单已创建，请尽快完成支付，寺庙将依此为您代为办理。
+            订单已创建，请尽快完成支付，宫观将依此为您代为办理。
           </div>
         )}
 
@@ -191,14 +191,14 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
           </section>
         )}
 
-        {/* 供奉回执 */}
+        {/* 祈福回执 */}
         {order.proofImages && (
           <section className="paper mt-3 p-4">
-            <p className="text-2xs text-ink-400">供奉回执</p>
+            <p className="text-2xs text-ink-400">祈福回执</p>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {JSON.parse(order.proofImages).map((u: string) => (
                 <div key={u} className="aspect-square overflow-hidden rounded-lg bg-cream-200">
-                  <img src={u} alt="供奉回执" className="h-full w-full object-cover" />
+                  <img src={u} alt="祈福回执" className="h-full w-full object-cover" />
                 </div>
               ))}
             </div>
@@ -223,7 +223,7 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
         )}
 
         <p className="mt-4 text-center text-2xs text-ink-400">
-          供奉为代客焚香/供灯的便民服务，不承诺任何"灵验""转运"效果。
+          祈福为代客焚香/供灯的便民服务，不承诺任何"灵验""转运"效果。
         </p>
       </main>
     </AppShell>

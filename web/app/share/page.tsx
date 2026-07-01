@@ -11,7 +11,7 @@ const fortunePoster: PosterData = {
   level: '上上签',
   poem: '开天辟地作良缘；吉日良时万物全；若得此签非小可；人行忠正帝王宣',
   interpretation: '此签大吉，事业可成。行事端正、待人诚恳，自有贵人相助。',
-  templeName: '灵隐寺',
+  templeName: '白云观',
   date: '二〇二六年七月一日',
 }
 
@@ -21,7 +21,7 @@ const festivalPoster: PosterData = {
   subtitle: '花好月圆 阖家团圆',
   description: '愿您中秋快乐，阖家幸福，万事如意，心想事成',
   lunarDate: '农历八月十五',
-  templeName: '灵隐寺',
+  templeName: '白云观',
 }
 
 export default function SharePage() {

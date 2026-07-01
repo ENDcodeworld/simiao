@@ -7,7 +7,7 @@ export default function TermsPage() {
         <h1 className="font-serif text-xl">用户协议 / 隐私政策</h1>
         <div className="card mt-3 p-4 text-sm leading-relaxed text-neutral-700 space-y-3">
           <p>
-            欢迎使用"数字寺庙"。在使用前请仔细阅读本协议。
+            欢迎使用"数字道观"。在使用前请仔细阅读本协议。
             您点击"同意"或继续使用，即视为接受本协议全部条款。
           </p>
           <h2 className="font-medium">一、服务说明</h2>
@@ -28,7 +28,7 @@ export default function TermsPage() {
           <h2 className="font-medium">四、免责声明</h2>
           <p>
             AI 解读由机器生成，仅作文化参考，不构成决策建议。
-            供奉服务为代客办理的实物服务，平台不对"灵验""转运"等做承诺。
+            祈福服务为代客办理的实物服务，平台不对"灵验""转运"等做承诺。
           </p>
           <h2 className="font-medium">五、协议变更</h2>
           <p>本协议可能根据业务调整而更新，更新后将在本页面公布。</p>

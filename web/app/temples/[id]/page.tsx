@@ -1,6 +1,6 @@
 'use client'
 /**
- * 寺庙详情 - 沉浸式头部 + 标签页
+ * 宫观详情 - 沉浸式头部 + 标签页
  */
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -63,7 +63,7 @@ export default function TempleDetailPage({ params }: { params: { id: string } })
               {[
                 { k: 'intro', l: '简介' },
                 { k: 'spots', l: `景点 ${temple.spots.length}` },
-                { k: 'offer', l: '供奉' },
+                { k: 'offer', l: '祈福' },
               ].map((t) => (
                 <button
                   key={t.k}
@@ -113,12 +113,12 @@ export default function TempleDetailPage({ params }: { params: { id: string } })
                   onClick={() => router.push(`/offerings/${temple.id}`)}
                 >
                   <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-gold-200/30 blur-2xl" />
-                  <h3 className="font-serif text-base">前往供奉</h3>
+                  <h3 className="font-serif text-base">前往祈福</h3>
                   <p className="mt-1 text-xs text-ink-500">
-                    在线请香、供灯、祈福，寺庙统一代为办理。
+                    在线请香、供灯、祈福，宫观统一代为办理。
                   </p>
                   <button className="btn-primary mt-3 w-full">
-                    选择供奉品 <IconChevronRight size={14} />
+                    选择祈福品 <IconChevronRight size={14} />
                   </button>
                 </section>
               )}

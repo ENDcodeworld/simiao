@@ -79,18 +79,18 @@ export default function CheckoutPage() {
   return (
     <AppShell title="确认订单" showBack>
       <main className="container-page pb-24">
-        {/* 寺庙 */}
+        {/* 宫观 */}
         <section className="paper mt-2 p-4">
           <div className="flex items-center gap-2">
-            <span className="seal" style={{ width: 28, height: 28, fontSize: 14 }}>寺</span>
+            <span className="seal" style={{ width: 28, height: 28, fontSize: 14 }}>观</span>
             <span className="font-serif text-base text-ink-700">{templeName || '加载中…'}</span>
           </div>
-          <p className="mt-1 text-2xs text-ink-400">寺庙将依此订单为您代为办理</p>
+          <p className="mt-1 text-2xs text-ink-400">宫观将依此订单为您代为办理</p>
         </section>
 
         {/* 商品 */}
         <section className="paper mt-3 p-4">
-          <h3 className="mb-2 text-sm font-medium text-ink-700">供奉清单</h3>
+          <h3 className="mb-2 text-sm font-medium text-ink-700">祈福清单</h3>
           <ul className="divide-y divide-line">
             {list.map((i) => (
               <li key={i.productId} className="flex items-center gap-3 py-2.5">
@@ -123,7 +123,7 @@ export default function CheckoutPage() {
         {/* 合计 */}
         <section className="paper mt-3 p-4">
           <div className="flex items-center justify-between text-sm text-ink-500">
-            <span>供奉件数</span>
+            <span>祈福件数</span>
             <span>{totalQty}</span>
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
@@ -141,7 +141,7 @@ export default function CheckoutPage() {
         )}
 
         <p className="mt-3 text-center text-2xs text-ink-400">
-          供奉为代客焚香/供灯的便民服务，<br />不承诺任何"灵验""转运"效果。
+          祈福为代客焚香/供灯的便民服务，<br />不承诺任何"灵验""转运"效果。
         </p>
       </main>
 

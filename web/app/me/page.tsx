@@ -94,7 +94,7 @@ export default function MePage() {
                     {me.nickname || '体验用户'}
                   </span>
                   <span className="chip">
-                    {me.role === 'user' ? '信众' : me.role}
+                    {me.role === 'user' ? '信士' : me.role}
                   </span>
                 </div>
                 <p className="mt-1 text-2xs text-ink-400">ID: {me.id}</p>
@@ -128,10 +128,10 @@ export default function MePage() {
 
         {/* 常用 */}
         <section className="paper mt-3 p-1.5">
-          <MenuItem href="/offerings/orders" icon="📦" label="我的订单" sub="查看供奉进度" />
+          <MenuItem href="/offerings/orders" icon="📦" label="我的订单" sub="查看祈福进度" />
           <MenuItem href="/fortune/draw" icon="🙏" label="求签记录" sub="回看曾经抽过的签" />
-          <MenuItem href="/ai" icon="🪔" label="小檀对话" sub="继续上次的交流" />
-          <MenuItem href="/calendar" icon={<IconCalendar size={18} />} label="法会日历" sub="订阅节日提醒" />
+          <MenuItem href="/ai" icon="🪔" label="玄玄对话" sub="继续上次的交流" />
+          <MenuItem href="/calendar" icon={<IconCalendar size={18} />} label="斋醮日历" sub="订阅节日提醒" />
         </section>
 
         {/* 适老化 / 偏好 */}
@@ -219,7 +219,7 @@ export default function MePage() {
         )}
 
         <p className="mt-6 text-center text-2xs text-ink-400">
-          数字寺庙 v0.1.0 · 传统文化便民平台
+          数字道观 v0.1.0 · 传统文化便民平台
         </p>
       </main>
     </AppShell>

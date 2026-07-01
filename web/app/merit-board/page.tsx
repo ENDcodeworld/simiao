@@ -87,14 +87,14 @@ export default function MeritBoardPage() {
                     <img src={list[1].avatar} alt="" className="h-full w-full rounded-full object-cover" />
                   ) : (
                     <span className="font-serif text-lg text-gray-600 dark:text-gray-300">
-                      {(list[1].nickname || '善信').charAt(0)}
+                      {(list[1].nickname || '信士').charAt(0)}
                     </span>
                   )}
                 </div>
                 <div className="absolute -top-2 -right-2 text-xl">🥈</div>
               </div>
               <div className="mt-2 text-sm font-medium text-ink-700 dark:text-ink-200">
-                {list[1].nickname || '善信居士'}
+                {list[1].nickname || '信士居士'}
               </div>
               <div className="text-2xs text-ink-400">{list[1].points} 功德</div>
               <div className="mt-3 h-16 w-20 rounded-t-lg bg-silver-200 dark:bg-gray-700 flex items-end justify-center pb-2">
@@ -110,7 +110,7 @@ export default function MeritBoardPage() {
                     <img src={list[0].avatar} alt="" className="h-full w-full rounded-full object-cover" />
                   ) : (
                     <span className="font-serif text-xl text-gold-700 dark:text-yellow-200">
-                      {(list[0].nickname || '善信').charAt(0)}
+                      {(list[0].nickname || '信士').charAt(0)}
                     </span>
                   )}
                 </div>
@@ -118,7 +118,7 @@ export default function MeritBoardPage() {
                 <div className="absolute -left-2 -top-1 text-xl">👑</div>
               </div>
               <div className="mt-2 text-base font-semibold text-ink-700 dark:text-ink-200">
-                {list[0].nickname || '善信居士'}
+                {list[0].nickname || '信士居士'}
               </div>
               <div className="text-2xs text-temple-600 dark:text-temple-400 font-medium">
                 {list[0].points} 功德
@@ -136,14 +136,14 @@ export default function MeritBoardPage() {
                     <img src={list[2].avatar} alt="" className="h-full w-full rounded-full object-cover" />
                   ) : (
                     <span className="font-serif text-base text-amber-700 dark:text-amber-200">
-                      {(list[2].nickname || '善信').charAt(0)}
+                      {(list[2].nickname || '信士').charAt(0)}
                     </span>
                   )}
                 </div>
                 <div className="absolute -top-1 -right-1 text-lg">🥉</div>
               </div>
               <div className="mt-2 text-sm text-ink-700 dark:text-ink-200">
-                {list[2].nickname || '善信居士'}
+                {list[2].nickname || '信士居士'}
               </div>
               <div className="text-2xs text-ink-400">{list[2].points} 功德</div>
               <div className="mt-3 h-12 w-20 rounded-t-lg bg-amber-300 dark:bg-amber-900/50 flex items-end justify-center pb-2">
@@ -178,7 +178,7 @@ export default function MeritBoardPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="truncate text-sm font-medium text-ink-700 dark:text-ink-200">
-                      {item.nickname || '善信居士'}
+                      {item.nickname || '信士居士'}
                     </div>
                     <div className="text-2xs text-ink-400">
                       Lv.{item.level} · {item.levelInfo.name}

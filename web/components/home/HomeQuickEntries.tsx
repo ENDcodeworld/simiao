@@ -1,6 +1,6 @@
 'use client'
 /**
- * 4 大金刚位 - 圆角矩形 + 渐变 + 微动
+ * 4 大功能位 - 圆角矩形 + 渐变 + 微动
  */
 import Link from 'next/link'
 import {
@@ -15,7 +15,7 @@ const ENTRIES = [
     text: 'text-temple-700',
   },
   {
-    href: '/ai', label: 'AI 解读', sub: '小檀陪您',
+    href: '/ai', label: 'AI 解读', sub: '小铉陪您',
     Icon: IconLamp,
     bg: 'from-gold-50 to-gold-100',
     text: 'text-gold-700',
